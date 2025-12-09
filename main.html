@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册表单</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+    <div class="form-container">
+        <form action="#" method="POST" id="registrationForm">
+            <h2>用户注册</h2>
+
+            <div class="form-group">
+                <label for="firstName">名:</label>
+                <input type="text" id="firstName" name="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">姓:</label>
+                <input type="text" id="lastName" name="lastName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">电子邮件地址:</label>
+                <input type="email" id="email" name="email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码:</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">确认密码:</label>
+                <input type="password" id="confirmPassword" name="confirmPassword">
+            </div>
+
+            <div class="form-group">
+                <label for="dob">出生日期:</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <div class="form-group">
+                <label>性别:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="gender" value="male" required>
+                    <label for="male">男</label>
+                    <input type="radio" id="female" name="gender" value="female">
+                    <label for="female">女</label>
+                    <input type="radio" id="other" name="gender" value="other">
+                    <label for="other">其他</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="profession">选择你的职业:</label>
+                <select id="profession" name="profession" required>
+                    <option value="" disabled selected>请选择</option>
+                    <option value="webDev">Web Development</option>
+                    <option value="dataAnalytics">Data Analytics</option>
+                    <option value="uiUx">UI/UX Design</option>
+                    <option value="projectMgr">项目管理</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="aboutMe">关于我:</label>
+                <textarea id="aboutMe" name="aboutMe" rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">注册</button>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('密码和确认密码不匹配！');
+                document.getElementById('confirmPassword').setCustomValidity("密码不匹配");
+                event.preventDefault(); 
+            } else {
+                document.getElementById('confirmPassword').setCustomValidity(""); 
+            }
+        });
+    </script>
+</body>
+</html>
